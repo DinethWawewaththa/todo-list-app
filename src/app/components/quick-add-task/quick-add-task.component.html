@@ -1,0 +1,104 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>➕ Quick Add Task</h2>
+      <button class="close-btn" (click)="onClose()" type="button">✕</button>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Task Title *</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter task title..."
+          class="form-input"
+          [class.error]="title?.invalid && title?.touched"
+        />
+        <div *ngIf="title?.invalid && title?.touched" class="error-message">
+          <span *ngIf="title?.errors?.['required']">Task title is required</span>
+          <span *ngIf="title?.errors?.['minlength']">Title must be at least 3 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Add description (optional)..."
+          class="form-textarea"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dueDate">Due Date</label>
+          <input
+            id="dueDate"
+            type="date"
+            formControlName="dueDate"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dueTime">Due Time</label>
+          <input
+            id="dueTime"
+            type="time"
+            formControlName="dueTime"
+            class="form-input"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="priority">Priority *</label>
+        <select
+          id="priority"
+          formControlName="priority"
+          class="form-select"
+        >
+          <option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="folder">Folder</label>
+        <select
+          id="folder"
+          formControlName="folderId"
+          class="form-select"
+        >
+          <option [value]="null">No Folder</option>
+          <option *ngFor="let folder of folders" [value]="folder.id">
+            {{ folder.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="onClose()"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="taskForm.invalid || isSubmitting"
+        >
+          {{ isSubmitting ? 'Creating...' : 'Create Task' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
